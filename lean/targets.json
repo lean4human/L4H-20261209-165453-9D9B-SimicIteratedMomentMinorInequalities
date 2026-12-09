@@ -24,6 +24,30 @@
           "value": "这两条三阶细化不等式考察如何将二阶矩子式的非负性加强为对其乘积的下界。对由似然比得到的有限离散分布，归一化矩差对应 $s$ 型相对散度。"
         }
       },
+      "review": {
+        "boundary_cases": "The conditions allow repeated parameters, negative or zero displacement, vanishing gaps and weak equality. The two exceptional exponents use separate logarithmic definitions.",
+        "correspondence": {
+          "conclusion": "The goal is a conjunction of two weak lower bounds on products. In each, the square applies to the whole signed difference.",
+          "correspondence": "The first quantified clause expands the direct and crossed B products from the full eight-parameter question. The second retains the same displacement in the four θ evaluations.",
+          "definitions": "The Lean mean, λ, ξ, φ, σₐ and θₐ match the displayed formulas. The difference B is expanded at each use in the target.",
+          "hypotheses": "An order-connected real set and an admissible real measure encode the interval and positive law. The six admissibility fields preserve each required expectation.",
+          "reviewer": "site-review-ZlkSYwOaeYRVWxsC3Ep6BdCY089xewe2Hlspr5az57c",
+          "scope": "The questions share a standing law and interval and otherwise have independent parameter lists. Theorem 3, Corollary 2 and the two restricted cases supply the source context.",
+          "source_statement": "Simić’s arXiv:1509.08519v2 gives the standing setting on page 1, defines φ on page 2, and states Conjectures 1 and 2 on pages 3 and 4."
+        },
+        "dependencies": "The frozen definitions use Mathlib real powers, real logarithms and Bochner integrals. The upstream result is used separately by the proof adapter.",
+        "domains": "The first question has eight independent real parameters in I. The second has one real displacement and four real parameters with all four endpoints and their translates in I.",
+        "evidence": {
+          "audit_sha256": "b7d826fd58b4f1de3a8abbcc1f6524f5e276c62d996bc0feba778a25a028d640",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e8dcf4b013ec56d2a50f56a7fd911cb38825d17dba3b29b968992cc78c7afeba"
+        },
+        "nonvacuity": "Equal probabilities at one and two give an admissible law for every real exponent. The interval ℝ permits all eight-parameter choices and all real displacements.",
+        "preparer": "site-publication-bca4e01b98d86eb992c8699c3882b6f7fb1f3303",
+        "reviewer": "site-review-ZlkSYwOaeYRVWxsC3Ep6BdCY089xewe2Hlspr5az57c",
+        "source_sha256": "396c0f76c58bb2bd26a3fde639d51ce61b901eefefcc881272f560d45b522a59",
+        "target_digest": "2f60c3391ef39c75aac7fa0b7bdb80e58397645af497cba7d94dae75689f059e"
+      },
       "source": {
         "authors": [
           "Slavko Simić"
@@ -34,7 +58,7 @@
         "revision": "bca4e01b98d86eb992c8699c3882b6f7fb1f3303",
         "sha256": "396c0f76c58bb2bd26a3fde639d51ce61b901eefefcc881272f560d45b522a59"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f60c3391ef39c75aac7fa0b7bdb80e58397645af497cba7d94dae75689f059e"
     }
   }
