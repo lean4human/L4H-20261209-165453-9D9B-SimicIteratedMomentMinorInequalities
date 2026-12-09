@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165453-9D9B-SimicIteratedMomentMinorInequalities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $I\\subseteq\\mathbb R$ be an interval and let $X$ be a positive random variable with finite mean $m=\\mathbb E[X]$. Assume $X^s$ is integrable for every $s\\in I$, with $\\log X$ integrable when $0\\in I$ and $X\\log X$ integrable when $1\\in I$. For $s\\in I$, define the normalized moment gap by\n\n$$\n\\lambda_s =\n\\begin{cases}\n\\log m-\\mathbb E[\\log X], & s=0,\\\\\n\\mathbb E[X\\log X]-m\\log m, & s=1,\\\\\n\\dfrac{\\mathbb E[X^s]-m^s}{s(s-1)}, & s\\notin\\{0,1\\}.\n\\end{cases}\n$$\n\nFor $s,t\\in I$, set\n\n$$\\xi(s,t)=\\lambda_s\\lambda_t-\\lambda_{(s+t)/2}^{\\,2}.$$\n\nFor $r,s,u,v\\in I$, abbreviate the difference of midpoint terms by $B$ and define $\\varphi$ by\n\n$$\n\\begin{aligned}\nB(r,s;u,v)&=\\xi\\!\\left(\\tfrac{r+u}{2},\\tfrac{s+v}{2}\\right)\n            -\\xi\\!\\left(\\tfrac{r+v}{2},\\tfrac{s+u}{2}\\right),\\\\\n\\varphi(r,s;u,v)&=\\xi(r,s)\\xi(u,v)-B(r,s;u,v)^2.\n\\end{aligned}\n$$\n\n**Conjecture 1.** Does the following inequality hold for every such law and all eight parameters $r_i,s_i,u_i,v_i\\in I$ for $i=1,2$?\n\n$$\n\\begin{aligned}\n\\varphi(r_1,s_1;u_1,v_1)\\varphi(r_2,s_2;u_2,v_2)\n&\\ge \\bigl[B(r_1,s_1;r_2,s_2) B(u_1,v_1;u_2,v_2)\\\\\n&\\qquad -B(r_1,s_1;u_2,v_2) B(u_1,v_1;r_2,s_2)\\bigr]^2.\n\\end{aligned}\n$$\n\nFor a displacement $a\\in\\mathbb R$, define $\\sigma_a$ on the set of $x$ with $x,x+a\\in I$ and set\n\n$$\n\\sigma_a(x)=\\xi(x,x+a),\\qquad\n\\theta_a(x,y)=\\sigma_a(x)\\sigma_a(y)-\\sigma_a\\!\\left(\\tfrac{x+y}{2}\\right)^2.\n$$\n\n**Conjecture 2.** Does the following inequality hold for every such law and all $a,x,y,z,v\\in\\mathbb R$ with $x,y,z,v,x+a,y+a,z+a,v+a\\in I$?\n\n$$\n\\theta_a(x,y)\\theta_a(z,v)\\ge\n\\left[\n\\theta_a\\!\\left(\\tfrac{x+z}{2},\\tfrac{y+v}{2}\\right)\n-\\theta_a\\!\\left(\\tfrac{x+v}{2},\\tfrac{y+z}{2}\\right)\n\\right]^2.\n$$",
+          "title": "Simić’s Conjectures 1 and 2 on iterated moment minor inequalities",
+          "value": "These third-order refinements ask how nonnegativity of the second-order moment minors can be strengthened to bounds on their products. For finite discrete laws of likelihood ratios, the normalized moment gaps give relative divergences of type $s$."
+        },
+        "zh": {
+          "statement": "设 $I\\subseteq\\mathbb R$ 为区间，$X$ 为均值 $m=\\mathbb E[X]$ 有限的正随机变量。假设对每个 $s\\in I$，$X^s$ 可积。若 $0\\in I$，则要求 $\\log X$ 可积。若 $1\\in I$，则要求 $X\\log X$ 可积。对 $s\\in I$，定义归一化矩差\n\n$$\n\\lambda_s =\n\\begin{cases}\n\\log m-\\mathbb E[\\log X], & s=0,\\\\\n\\mathbb E[X\\log X]-m\\log m, & s=1,\\\\\n\\dfrac{\\mathbb E[X^s]-m^s}{s(s-1)}, & s\\notin\\{0,1\\}.\n\\end{cases}\n$$\n\n对 $s,t\\in I$，令\n\n$$\\xi(s,t)=\\lambda_s\\lambda_t-\\lambda_{(s+t)/2}^{\\,2}.$$\n\n对 $r,s,u,v\\in I$，用 $B$ 记两个中点项之差，并定义 $\\varphi$\n\n$$\n\\begin{aligned}\nB(r,s;u,v)&=\\xi\\!\\left(\\tfrac{r+u}{2},\\tfrac{s+v}{2}\\right)\n            -\\xi\\!\\left(\\tfrac{r+v}{2},\\tfrac{s+u}{2}\\right),\\\\\n\\varphi(r,s;u,v)&=\\xi(r,s)\\xi(u,v)-B(r,s;u,v)^2.\n\\end{aligned}\n$$\n\n**猜想 1。** 对每个满足假设的分布及任取的八个参数 $r_i,s_i,u_i,v_i\\in I$（$i=1,2$），下列不等式是否成立？\n\n$$\n\\begin{aligned}\n\\varphi(r_1,s_1;u_1,v_1)\\varphi(r_2,s_2;u_2,v_2)\n&\\ge \\bigl[B(r_1,s_1;r_2,s_2) B(u_1,v_1;u_2,v_2)\\\\\n&\\qquad -B(r_1,s_1;u_2,v_2) B(u_1,v_1;r_2,s_2)\\bigr]^2.\n\\end{aligned}\n$$\n\n给定实数位移 $a$，在满足 $x,x+a\\in I$ 的 $x$ 上定义 $\\sigma_a$，并令\n\n$$\n\\sigma_a(x)=\\xi(x,x+a),\\qquad\n\\theta_a(x,y)=\\sigma_a(x)\\sigma_a(y)-\\sigma_a\\!\\left(\\tfrac{x+y}{2}\\right)^2.\n$$\n\n**猜想 2。** 对每个满足假设的分布及所有满足 $x,y,z,v,x+a,y+a,z+a,v+a\\in I$ 的实数 $a,x,y,z,v$，下列不等式是否成立？\n\n$$\n\\theta_a(x,y)\\theta_a(z,v)\\ge\n\\left[\n\\theta_a\\!\\left(\\tfrac{x+z}{2},\\tfrac{y+v}{2}\\right)\n-\\theta_a\\!\\left(\\tfrac{x+v}{2},\\tfrac{y+z}{2}\\right)\n\\right]^2.\n$$",
+          "title": "Simić 关于迭代矩子式不等式的猜想 1 和 2",
+          "value": "这两条三阶细化不等式考察如何将二阶矩子式的非负性加强为对其乘积的下界。对由似然比得到的有限离散分布，归一化矩差对应 $s$ 型相对散度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Slavko Simić"
+        ],
+        "locator": "§2 “Results”, Conjecture 1 on printed and PDF p. 3 and Conjecture 2 on printed and PDF p. 4.",
+        "path": "README.md",
+        "prior_credit": "Simić posed both conjectures in §2. In the same version, Theorem 3 proves nonnegativity of φ, Corollary 2 gives log-convexity of σₐ on its domain, and Theorems 4 and 5 give the three- and four-parameter cases of Conjecture 1. The cited TrureTuring theorem proves both conjectures in full.",
+        "revision": "bca4e01b98d86eb992c8699c3882b6f7fb1f3303",
+        "sha256": "396c0f76c58bb2bd26a3fde639d51ce61b901eefefcc881272f560d45b522a59"
+      },
+      "state": "preparing",
+      "target_digest": "2f60c3391ef39c75aac7fa0b7bdb80e58397645af497cba7d94dae75689f059e"
+    }
+  }
 }
