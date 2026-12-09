@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The law of $X$ is a Borel probability measure on $\\mathbb R$ with $X>0$ almost surely. $X$ is integrable, and $X^s$ is integrable for every $s\\in I$. Require $\\log X$ to be integrable if $0\\in I$ and $X\\log X$ to be integrable if $1\\in I$. The interval and the law are arbitrary. The parameters may repeat and $a$ may have either sign or be zero.",
+      "id": "standing-hypotheses",
+      "lean_fragment": "structure SimicMomentAdmissible (μ : Measure ℝ) (I : Set ℝ) : Prop where\n  probability : IsProbabilityMeasure μ\n  positive : ∀ᵐ x ∂μ, 0 < x\n  integrable_id : Integrable id μ\n  integrable_rpow : ∀ s ∈ I, Integrable (fun x : ℝ => x ^ s) μ\n  integrable_log : 0 ∈ I → Integrable Real.log μ\n  integrable_mul_log : 1 ∈ I → Integrable (fun x : ℝ => x * Real.log x) μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I\\subseteq\\mathbb R$ be an interval and let $X$ be a positive random variable with finite mean $m=\\mathbb E[X]$. Assume $X^s$ is integrable for every $s\\in I$, with $\\log X$ integrable when $0\\in I$ and $X\\log X$ integrable when $1\\in I$. For $s\\in I$, define the normalized moment gap by\n\n$$\n\\lambda_s =\n\\begin{cases}\n\\log m-\\mathbb E[\\log X], & s=0,\\\\\n\\mathbb E[X\\log X]-m\\log m, & s=1,\\\\\n\\dfrac{\\mathbb E[X^s]-m^s}{s(s-1)}, & s\\notin\\{0,1\\}.\n\\end{cases}\n$$",
+      "id": "moment-gap",
+      "lean_fragment": "noncomputable def simicMomentLambda (μ : Measure ℝ) (s : ℝ) : ℝ :=\n  if s = 0 then Real.log (simicMomentMean μ) - ∫ x, Real.log x ∂μ\n  else if s = 1 then (∫ x, x * Real.log x ∂μ) - simicMomentMean μ * Real.log (simicMomentMean μ)\n  else ((∫ x, x ^ s ∂μ) - simicMomentMean μ ^ s) / (s * (s - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $s,t\\in I$, set\n\n$$\\xi(s,t)=\\lambda_s\\lambda_t-\\lambda_{(s+t)/2}^{\\,2}.$$",
+      "id": "xi",
+      "lean_fragment": "noncomputable def simicMomentXi (μ : Measure ℝ) (s t : ℝ) : ℝ :=\n  simicMomentLambda μ s * simicMomentLambda μ t - simicMomentLambda μ ((s + t) / 2) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r,s,u,v\\in I$, abbreviate the difference of midpoint terms by $B$ and define $\\varphi$ by\n\n$$\n\\begin{aligned}\nB(r,s;u,v)&=\\xi\\!\\left(\\tfrac{r+u}{2},\\tfrac{s+v}{2}\\right)\n            -\\xi\\!\\left(\\tfrac{r+v}{2},\\tfrac{s+u}{2}\\right),\\\\\n\\varphi(r,s;u,v)&=\\xi(r,s)\\xi(u,v)-B(r,s;u,v)^2.\n\\end{aligned}\n$$",
+      "id": "phi",
+      "lean_fragment": "noncomputable def simicMomentPhi (μ : Measure ℝ) (s t u v : ℝ) : ℝ :=\n  simicMomentXi μ s t * simicMomentXi μ u v -\n    (simicMomentXi μ ((s + u) / 2) ((t + v) / 2) -\n      simicMomentXi μ ((s + v) / 2) ((t + u) / 2)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**Conjecture 1.** Does the following inequality hold for every such law and all eight parameters $r_i,s_i,u_i,v_i\\in I$ for $i=1,2$?\n\n$$\n\\begin{aligned}\n\\varphi(r_1,s_1;u_1,v_1)\\varphi(r_2,s_2;u_2,v_2)\n&\\ge \\bigl[B(r_1,s_1;r_2,s_2) B(u_1,v_1;u_2,v_2)\\\\\n&\\qquad -B(r_1,s_1;u_2,v_2) B(u_1,v_1;r_2,s_2)\\bigr]^2.\n\\end{aligned}\n$$",
+      "id": "conjecture-1",
+      "lean_fragment": "  ∀ (I : Set ℝ), I.OrdConnected → ∀ (μ : Measure ℝ), SimicMomentAdmissible μ I →\n    (∀ (r₁ s₁ u₁ v₁ r₂ s₂ u₂ v₂ : ℝ),\n      r₁ ∈ I → s₁ ∈ I → u₁ ∈ I → v₁ ∈ I →\n      r₂ ∈ I → s₂ ∈ I → u₂ ∈ I → v₂ ∈ I →\n      simicMomentPhi μ r₁ s₁ u₁ v₁ * simicMomentPhi μ r₂ s₂ u₂ v₂ ≥\n        ((simicMomentXi μ ((r₁ + r₂) / 2) ((s₁ + s₂) / 2) -\n            simicMomentXi μ ((r₁ + s₂) / 2) ((s₁ + r₂) / 2)) *\n          (simicMomentXi μ ((u₁ + u₂) / 2) ((v₁ + v₂) / 2) -\n            simicMomentXi μ ((u₁ + v₂) / 2) ((v₁ + u₂) / 2)) -\n          (simicMomentXi μ ((r₁ + u₂) / 2) ((s₁ + v₂) / 2) -\n            simicMomentXi μ ((r₁ + v₂) / 2) ((s₁ + u₂) / 2)) *\n          (simicMomentXi μ ((u₁ + r₂) / 2) ((v₁ + s₂) / 2) -\n            simicMomentXi μ ((u₁ + s₂) / 2) ((v₁ + r₂) / 2))) ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a displacement $a\\in\\mathbb R$, define $\\sigma_a$ on the set of $x$ with $x,x+a\\in I$ and set\n\n$$\n\\sigma_a(x)=\\xi(x,x+a),\\qquad\n\\theta_a(x,y)=\\sigma_a(x)\\sigma_a(y)-\\sigma_a\\!\\left(\\tfrac{x+y}{2}\\right)^2.\n$$",
+      "id": "displaced-definitions",
+      "lean_fragment": "noncomputable def simicMomentSigma (μ : Measure ℝ) (a x : ℝ) : ℝ := simicMomentXi μ x (x + a)\n\n/-- The second minor of the displaced midpoint kernel. -/\nnoncomputable def simicMomentTheta (μ : Measure ℝ) (a x y : ℝ) : ℝ :=\n  simicMomentSigma μ a x * simicMomentSigma μ a y - simicMomentSigma μ a ((x + y) / 2) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**Conjecture 2.** Does the following inequality hold for every such law and all $a,x,y,z,v\\in\\mathbb R$ with $x,y,z,v,x+a,y+a,z+a,v+a\\in I$?\n\n$$\n\\theta_a(x,y)\\theta_a(z,v)\\ge\n\\left[\n\\theta_a\\!\\left(\\tfrac{x+z}{2},\\tfrac{y+v}{2}\\right)\n-\\theta_a\\!\\left(\\tfrac{x+v}{2},\\tfrac{y+z}{2}\\right)\n\\right]^2.\n$$",
+      "id": "conjecture-2",
+      "lean_fragment": "    (∀ (a x y z v : ℝ),\n      x ∈ I → x + a ∈ I → y ∈ I → y + a ∈ I →\n      z ∈ I → z + a ∈ I → v ∈ I → v + a ∈ I →\n      simicMomentTheta μ a x y * simicMomentTheta μ a z v ≥\n        (simicMomentTheta μ a ((x + z) / 2) ((y + v) / 2) -\n          simicMomentTheta μ a ((x + v) / 2) ((y + z) / 2)) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bca4e01b98d86eb992c8699c3882b6f7fb1f3303",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the full eight-parameter inequality and the full common-displacement inequality together. The common setting is an arbitrary real interval and a positive probability law with the required moments.",
+      "credit": "Slavko Simić posed Conjectures 1 and 2 in Section 2 of arXiv:1509.08519v2. The same preprint proves the lower-order bounds and two restricted cases of Conjecture 1. The cited pinned TrureTuring declaration supplies a later formal proof of both full conjectures.",
+      "motivation": "Simić’s inequalities ask how much the second-order moment minors control products associated with two different choices of parameters. For finite positive likelihood-ratio laws, the normalized moment gap also represents relative divergence of type s.",
+      "statement": "Let $I\\subseteq\\mathbb R$ be an interval and let $X$ be a positive random variable with finite mean $m=\\mathbb E[X]$. Assume $X^s$ is integrable for every $s\\in I$, with $\\log X$ integrable when $0\\in I$ and $X\\log X$ integrable when $1\\in I$. For $s\\in I$, define the normalized moment gap by\n\n$$\n\\lambda_s =\n\\begin{cases}\n\\log m-\\mathbb E[\\log X], & s=0,\\\\\n\\mathbb E[X\\log X]-m\\log m, & s=1,\\\\\n\\dfrac{\\mathbb E[X^s]-m^s}{s(s-1)}, & s\\notin\\{0,1\\}.\n\\end{cases}\n$$\n\nFor $s,t\\in I$, set\n\n$$\\xi(s,t)=\\lambda_s\\lambda_t-\\lambda_{(s+t)/2}^{\\,2}.$$\n\nFor $r,s,u,v\\in I$, abbreviate the difference of midpoint terms by $B$ and define $\\varphi$ by\n\n$$\n\\begin{aligned}\nB(r,s;u,v)&=\\xi\\!\\left(\\tfrac{r+u}{2},\\tfrac{s+v}{2}\\right)\n            -\\xi\\!\\left(\\tfrac{r+v}{2},\\tfrac{s+u}{2}\\right),\\\\\n\\varphi(r,s;u,v)&=\\xi(r,s)\\xi(u,v)-B(r,s;u,v)^2.\n\\end{aligned}\n$$\n\n**Conjecture 1.** Does the following inequality hold for every such law and all eight parameters $r_i,s_i,u_i,v_i\\in I$ for $i=1,2$?\n\n$$\n\\begin{aligned}\n\\varphi(r_1,s_1;u_1,v_1)\\varphi(r_2,s_2;u_2,v_2)\n&\\ge \\bigl[B(r_1,s_1;r_2,s_2) B(u_1,v_1;u_2,v_2)\\\\\n&\\qquad -B(r_1,s_1;u_2,v_2) B(u_1,v_1;r_2,s_2)\\bigr]^2.\n\\end{aligned}\n$$\n\nFor a displacement $a\\in\\mathbb R$, define $\\sigma_a$ on the set of $x$ with $x,x+a\\in I$ and set\n\n$$\n\\sigma_a(x)=\\xi(x,x+a),\\qquad\n\\theta_a(x,y)=\\sigma_a(x)\\sigma_a(y)-\\sigma_a\\!\\left(\\tfrac{x+y}{2}\\right)^2.\n$$\n\n**Conjecture 2.** Does the following inequality hold for every such law and all $a,x,y,z,v\\in\\mathbb R$ with $x,y,z,v,x+a,y+a,z+a,v+a\\in I$?\n\n$$\n\\theta_a(x,y)\\theta_a(z,v)\\ge\n\\left[\n\\theta_a\\!\\left(\\tfrac{x+z}{2},\\tfrac{y+v}{2}\\right)\n-\\theta_a\\!\\left(\\tfrac{x+v}{2},\\tfrac{y+z}{2}\\right)\n\\right]^2.\n$$",
+      "title": "Simić’s Conjectures 1 and 2 on iterated moment minor inequalities"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题合取八参数不等式和共同位移不等式。两问都允许任取实数区间及具有所需矩的正值概率分布，显式保留所有参数的区间成员条件。",
+      "credit": "两条猜想由 Slavko Simić 在 arXiv:1509.08519v2 第 2 节提出。该预印本还证明了低阶不等式及猜想 1 的两个特例。所引固定 TrureTuring 声明后来给出了两条完整猜想的形式化证明。",
+      "motivation": "Simić 的两条猜想考察二阶矩子式在多大程度上控制不同参数组选出的乘积。对由严格正的有限离散概率向量构成的似然比分布，归一化矩差还给出相应的相对散度。",
+      "statement": "设 $I\\subseteq\\mathbb R$ 为区间，$X$ 为均值 $m=\\mathbb E[X]$ 有限的正随机变量。假设对每个 $s\\in I$，$X^s$ 可积。若 $0\\in I$，则要求 $\\log X$ 可积。若 $1\\in I$，则要求 $X\\log X$ 可积。对 $s\\in I$，定义归一化矩差\n\n$$\n\\lambda_s =\n\\begin{cases}\n\\log m-\\mathbb E[\\log X], & s=0,\\\\\n\\mathbb E[X\\log X]-m\\log m, & s=1,\\\\\n\\dfrac{\\mathbb E[X^s]-m^s}{s(s-1)}, & s\\notin\\{0,1\\}.\n\\end{cases}\n$$\n\n对 $s,t\\in I$，令\n\n$$\\xi(s,t)=\\lambda_s\\lambda_t-\\lambda_{(s+t)/2}^{\\,2}.$$\n\n对 $r,s,u,v\\in I$，用 $B$ 记两个中点项之差，并定义 $\\varphi$\n\n$$\n\\begin{aligned}\nB(r,s;u,v)&=\\xi\\!\\left(\\tfrac{r+u}{2},\\tfrac{s+v}{2}\\right)\n            -\\xi\\!\\left(\\tfrac{r+v}{2},\\tfrac{s+u}{2}\\right),\\\\\n\\varphi(r,s;u,v)&=\\xi(r,s)\\xi(u,v)-B(r,s;u,v)^2.\n\\end{aligned}\n$$\n\n**猜想 1。** 对每个满足假设的分布及任取的八个参数 $r_i,s_i,u_i,v_i\\in I$（$i=1,2$），下列不等式是否成立？\n\n$$\n\\begin{aligned}\n\\varphi(r_1,s_1;u_1,v_1)\\varphi(r_2,s_2;u_2,v_2)\n&\\ge \\bigl[B(r_1,s_1;r_2,s_2) B(u_1,v_1;u_2,v_2)\\\\\n&\\qquad -B(r_1,s_1;u_2,v_2) B(u_1,v_1;r_2,s_2)\\bigr]^2.\n\\end{aligned}\n$$\n\n给定实数位移 $a$，在满足 $x,x+a\\in I$ 的 $x$ 上定义 $\\sigma_a$，并令\n\n$$\n\\sigma_a(x)=\\xi(x,x+a),\\qquad\n\\theta_a(x,y)=\\sigma_a(x)\\sigma_a(y)-\\sigma_a\\!\\left(\\tfrac{x+y}{2}\\right)^2.\n$$\n\n**猜想 2。** 对每个满足假设的分布及所有满足 $x,y,z,v,x+a,y+a,z+a,v+a\\in I$ 的实数 $a,x,y,z,v$，下列不等式是否成立？\n\n$$\n\\theta_a(x,y)\\theta_a(z,v)\\ge\n\\left[\n\\theta_a\\!\\left(\\tfrac{x+z}{2},\\tfrac{y+v}{2}\\right)\n-\\theta_a\\!\\left(\\tfrac{x+v}{2},\\tfrac{y+z}{2}\\right)\n\\right]^2.\n$$",
+      "title": "Simić 关于迭代矩子式不等式的猜想 1 和 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165453-9D9B-SimicIteratedMomentMinorInequalities",
+  "review_scope": {
+    "boundary_cases": "The conditions allow repeated parameters, negative or zero displacement, vanishing gaps and weak equality. The two exceptional exponents use separate logarithmic definitions.",
+    "correspondence": {
+      "conclusion": "The goal is a conjunction of two weak lower bounds on products. In each, the square applies to the whole signed difference.",
+      "correspondence": "The first quantified clause expands the direct and crossed B products from the full eight-parameter question. The second retains the same displacement in the four θ evaluations.",
+      "definitions": "The Lean mean, λ, ξ, φ, σₐ and θₐ match the displayed formulas. The difference B is expanded at each use in the target.",
+      "hypotheses": "An order-connected real set and an admissible real measure encode the interval and positive law. The six admissibility fields preserve each required expectation.",
+      "reviewer": "site-review-ZlkSYwOaeYRVWxsC3Ep6BdCY089xewe2Hlspr5az57c",
+      "scope": "The questions share a standing law and interval and otherwise have independent parameter lists. Theorem 3, Corollary 2 and the two restricted cases supply the source context.",
+      "source_statement": "Simić’s arXiv:1509.08519v2 gives the standing setting on page 1, defines φ on page 2, and states Conjectures 1 and 2 on pages 3 and 4."
+    },
+    "dependencies": "The frozen definitions use Mathlib real powers, real logarithms and Bochner integrals. The upstream result is used separately by the proof adapter.",
+    "domains": "The first question has eight independent real parameters in I. The second has one real displacement and four real parameters with all four endpoints and their translates in I.",
+    "nonvacuity": "Equal probabilities at one and two give an admissible law for every real exponent. The interval ℝ permits all eight-parameter choices and all real displacements.",
+    "preparer": "site-publication-bca4e01b98d86eb992c8699c3882b6f7fb1f3303",
+    "reviewer": "site-review-ZlkSYwOaeYRVWxsC3Ep6BdCY089xewe2Hlspr5az57c",
+    "source_sha256": "396c0f76c58bb2bd26a3fde639d51ce61b901eefefcc881272f560d45b522a59",
+    "target_digest": "2f60c3391ef39c75aac7fa0b7bdb80e58397645af497cba7d94dae75689f059e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Slavko Simić"
+    ],
+    "locator": "§2 “Results”, Conjecture 1 on printed and PDF p. 3 and Conjecture 2 on printed and PDF p. 4.",
+    "path": "README.md",
+    "prior_credit": "Simić posed both conjectures in §2. In the same version, Theorem 3 proves nonnegativity of φ, Corollary 2 gives log-convexity of σₐ on its domain, and Theorems 4 and 5 give the three- and four-parameter cases of Conjecture 1. The cited TrureTuring theorem proves both conjectures in full.",
+    "revision": "bca4e01b98d86eb992c8699c3882b6f7fb1f3303",
+    "sha256": "396c0f76c58bb2bd26a3fde639d51ce61b901eefefcc881272f560d45b522a59"
+  },
+  "source_digest": "396c0f76c58bb2bd26a3fde639d51ce61b901eefefcc881272f560d45b522a59",
+  "sources": {
+    "README.md": {
+      "sha256": "396c0f76c58bb2bd26a3fde639d51ce61b901eefefcc881272f560d45b522a59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Integral.Bochner.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen MeasureTheory\n\n/-- The first moment of a real probability law. -/\nnoncomputable def simicMomentMean (μ : Measure ℝ) : ℝ := ∫ x, x ∂μ\n\n/-- The standing assumption that moments exist at every parameter of the interval `I`.\nLogarithmic moments are required at the two limiting parameters. -/\nstructure SimicMomentAdmissible (μ : Measure ℝ) (I : Set ℝ) : Prop where\n  probability : IsProbabilityMeasure μ\n  positive : ∀ᵐ x ∂μ, 0 < x\n  integrable_id : Integrable id μ\n  integrable_rpow : ∀ s ∈ I, Integrable (fun x : ℝ => x ^ s) μ\n  integrable_log : 0 ∈ I → Integrable Real.log μ\n  integrable_mul_log : 1 ∈ I → Integrable (fun x : ℝ => x * Real.log x) μ\n\n/-- The normalized moment gap, including its two logarithmic limits. -/\nnoncomputable def simicMomentLambda (μ : Measure ℝ) (s : ℝ) : ℝ :=\n  if s = 0 then Real.log (simicMomentMean μ) - ∫ x, Real.log x ∂μ\n  else if s = 1 then (∫ x, x * Real.log x ∂μ) - simicMomentMean μ * Real.log (simicMomentMean μ)\n  else ((∫ x, x ^ s ∂μ) - simicMomentMean μ ^ s) / (s * (s - 1))\n\n/-- The second minor of the midpoint moment kernel. -/\nnoncomputable def simicMomentXi (μ : Measure ℝ) (s t : ℝ) : ℝ :=\n  simicMomentLambda μ s * simicMomentLambda μ t - simicMomentLambda μ ((s + t) / 2) ^ 2\n\n/-- The iterated second minor on two parameter pairs. -/\nnoncomputable def simicMomentPhi (μ : Measure ℝ) (s t u v : ℝ) : ℝ :=\n  simicMomentXi μ s t * simicMomentXi μ u v -\n    (simicMomentXi μ ((s + u) / 2) ((t + v) / 2) -\n      simicMomentXi μ ((s + v) / 2) ((t + u) / 2)) ^ 2\n\n/-- The second minor restricted to pairs of a common displacement. -/\nnoncomputable def simicMomentSigma (μ : Measure ℝ) (a x : ℝ) : ℝ := simicMomentXi μ x (x + a)\n\n/-- The second minor of the displaced midpoint kernel. -/\nnoncomputable def simicMomentTheta (μ : Measure ℝ) (a x y : ℝ) : ℝ :=\n  simicMomentSigma μ a x * simicMomentSigma μ a y - simicMomentSigma μ a ((x + y) / 2) ^ 2\n\n/-- Simić’s Conjectures 1 and 2 in arXiv:1509.08519v2, §2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (I : Set ℝ), I.OrdConnected → ∀ (μ : Measure ℝ), SimicMomentAdmissible μ I →\n    (∀ (r₁ s₁ u₁ v₁ r₂ s₂ u₂ v₂ : ℝ),\n      r₁ ∈ I → s₁ ∈ I → u₁ ∈ I → v₁ ∈ I →\n      r₂ ∈ I → s₂ ∈ I → u₂ ∈ I → v₂ ∈ I →\n      simicMomentPhi μ r₁ s₁ u₁ v₁ * simicMomentPhi μ r₂ s₂ u₂ v₂ ≥\n        ((simicMomentXi μ ((r₁ + r₂) / 2) ((s₁ + s₂) / 2) -\n            simicMomentXi μ ((r₁ + s₂) / 2) ((s₁ + r₂) / 2)) *\n          (simicMomentXi μ ((u₁ + u₂) / 2) ((v₁ + v₂) / 2) -\n            simicMomentXi μ ((u₁ + v₂) / 2) ((v₁ + u₂) / 2)) -\n          (simicMomentXi μ ((r₁ + u₂) / 2) ((s₁ + v₂) / 2) -\n            simicMomentXi μ ((r₁ + v₂) / 2) ((s₁ + u₂) / 2)) *\n          (simicMomentXi μ ((u₁ + r₂) / 2) ((v₁ + s₂) / 2) -\n            simicMomentXi μ ((u₁ + s₂) / 2) ((v₁ + r₂) / 2))) ^ 2) ∧\n    (∀ (a x y z v : ℝ),\n      x ∈ I → x + a ∈ I → y ∈ I → y + a ∈ I →\n      z ∈ I → z + a ∈ I → v ∈ I → v + a ∈ I →\n      simicMomentTheta μ a x y * simicMomentTheta μ a z v ≥\n        (simicMomentTheta μ a ((x + z) / 2) ((y + v) / 2) -\n          simicMomentTheta μ a ((x + v) / 2) ((y + z) / 2)) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "2f60c3391ef39c75aac7fa0b7bdb80e58397645af497cba7d94dae75689f059e"
+  },
+  "target_id": "proposition"
+}

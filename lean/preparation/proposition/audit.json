@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If zero or one belongs to I, its logarithmic hypothesis is required even if that parameter is used only at a midpoint. Empty intervals give vacuous pointwise obligations.",
+      "clause": "standing-hypotheses",
+      "conclusion": "The same interval and the same admissible law govern both inequalities in the conjunction.",
+      "definitions": "The law of X is represented by μ on Borel ℝ, with X represented by the identity and its mean by the integral of that identity.",
+      "dependencies": "Order-connectedness keeps real midpoints in I. Almost-sure positivity and an integrable identity give a strictly positive mean under a probability law.",
+      "hypotheses": "Admissibility gives positivity almost everywhere, an integrable identity, all powers at s in I, and conditional integrability of each endpoint logarithmic expression.",
+      "nonvacuity": "A unit point mass has positive support and all moments finite. The law assigning equal weights to one and two gives a nonconstant example on I = ℝ.",
+      "quantifiers": "The target ranges over every order-connected real set and every real probability measure with the listed admissibility fields.",
+      "scope_and_credit": "Section 1 page 1 supplies Simić’s positive-law and moment assumptions. The frozen conditions make finiteness of each invoked expectation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and one branches have their own formulas. The denominator s(s − 1) is nonzero on the remaining branch and keeps its sign.",
+      "clause": "moment-gap",
+      "conclusion": "Away from zero and one the expectation of X raised to s minus m raised to s is divided by the product s times (s − 1).",
+      "definitions": "The s = 0 branch is log m minus the expectation of log X. The s = 1 branch is the expectation of X log X minus m log m.",
+      "dependencies": "The target mean is the integral of the identity. The frozen conditional integrability fields cover the arguments of the two logarithmic branches.",
+      "hypotheses": "The corresponding logarithmic integrand is integrable when its exponent belongs to I. Power integrability and the finite positive mean cover the generic branch.",
+      "nonvacuity": "The equal-weight law on one and two has positive mean 3/2 and all logarithmic and power integrals finite on the whole real line.",
+      "quantifiers": "Each admissible law uses the same finite mean m and one value of the normalized gap for every real s in the interval.",
+      "scope_and_credit": "Section 1 page 1 defines Simić’s normalized moment gap. The frozen three-case formula preserves its terms and both exceptional values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal arguments are permitted and give zero. Midpoints equal to zero or one use the matching logarithmic branch.",
+      "clause": "xi",
+      "conclusion": "The formula subtracts the square of a single λ value at (s + t)/2 from λ at s times λ at t.",
+      "definitions": "The second moment minor is the product of the two endpoint gaps minus the square of the gap at their arithmetic midpoint.",
+      "dependencies": "The sole numerical input is the normalized moment gap, including its explicit values at zero and one.",
+      "hypotheses": "Each exponent in the formula belongs to I by the two endpoint memberships and order-connectedness.",
+      "nonvacuity": "For the equal-weight law on one and two and I = ℝ, the formula is defined even for s and t on opposite sides of zero.",
+      "quantifiers": "Both arguments s and t range independently over I for the chosen admissible law.",
+      "scope_and_credit": "Equation (1) on page 1 defines ξ and records its nonnegativity. The target reuses the definition in the higher inequalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated parameters and a zero midpoint difference are allowed. The expression involves multiplication and squaring at these values.",
+      "clause": "phi",
+      "conclusion": "The iterated minor is ξ(r,s) times ξ(u,v) minus the square of the entire difference B(r,s;u,v).",
+      "definitions": "B is the direct midpoint pairing ξ((r + u)/2, (s + v)/2) minus the crossed pairing ξ((r + v)/2, (s + u)/2).",
+      "dependencies": "Lean expands B directly inside simicMomentPhi. Its two ξ expressions agree with the frozen abbreviation after renaming the first two variables.",
+      "hypotheses": "The four endpoint memberships and the interval property give all the midpoint memberships needed for both ξ terms.",
+      "nonvacuity": "The same nonconstant two-point law gives a defined iterated minor for four arbitrary real parameters on I = ℝ.",
+      "quantifiers": "The variables r, s, u and v are independently selected in I. The frozen Lean definition names its first two variables s and t.",
+      "scope_and_credit": "Theorem 3 on page 2 defines φ and proves its nonnegativity. B is the frozen manuscript’s abbreviation for the difference inside that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is included, and no strict inequalities, distinctness of endpoints or nonzero minors are required.",
+      "clause": "conjecture-1",
+      "conclusion": "The product of the two φ values is at least the square of the direct product of two B values minus the crossed product of two B values.",
+      "definitions": "The two factors on the left use φ on the original quadruples. Each factor on the right expands B using the two midpoint pairings in the stated order.",
+      "dependencies": "The target expands all four B factors in place using simicMomentXi and uses simicMomentPhi for both factors on the left.",
+      "hypotheses": "All eight endpoints belong to I. All resulting midpoint arguments lie in I by order-connectedness, including midpoints within the ξ definitions.",
+      "nonvacuity": "Taking I = ℝ and the equal-weight law on one and two permits arbitrary choices of all eight parameters.",
+      "quantifiers": "For each interval and admissible law, all eight real parameters r₁,s₁,u₁,v₁,r₂,s₂,u₂,v₂ are universally quantified and range independently over I.",
+      "scope_and_credit": "Simić’s Conjecture 1 is on page 3. Theorems 4 and 5 on that page prove restricted cases. The target’s first conjunct has the full eight-parameter scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displacement can be positive, negative or zero. At a = 0 the value of σ is zero because ξ has equal arguments.",
+      "clause": "displaced-definitions",
+      "conclusion": "The definitions are rendered as two formulas in one display with the same a throughout, and Lean uses the same arguments and single midpoint square.",
+      "definitions": "The function σₐ(x) evaluates ξ at x and x + a. The function θₐ is the product of the endpoint σ values minus the square of the midpoint value.",
+      "dependencies": "The target’s sigma and theta definitions use simicMomentXi and simicMomentSigma, respectively. The displaced-domain guards are imposed in the second conjunct.",
+      "hypotheses": "Endpoint membership includes each translate. The translate of a midpoint is the midpoint of the translates, so every σ evaluation has its two arguments in I.",
+      "nonvacuity": "On I = ℝ the displaced domain is all of ℝ for every real displacement under the equal-weight law on one and two.",
+      "quantifiers": "For each real displacement a, σ uses x in the domain with x and x + a in I, and θ takes two points from that domain.",
+      "scope_and_credit": "Corollary 2 on page 3 introduces σₐ. The text before Conjecture 2 on page 4 introduces θₐ, and the proof of Corollary 2 on page 7 confirms the paired inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All signs of a and coincident endpoints are included. A bounded interval with no admissible endpoints for a given a makes that instance vacuous.",
+      "clause": "conjecture-2",
+      "conclusion": "The product θₐ(x,y)θₐ(z,v) is at least the square of the direct midpoint θ value minus the crossed midpoint θ value.",
+      "definitions": "Both sides use θ with the same displacement. The two terms inside the square use the direct midpoint pairs (x,z),(y,v) and the crossed pairs (x,v),(y,z).",
+      "dependencies": "The second conjunct applies simicMomentTheta to both pairs on the left and to both midpoint pairs on the right without changing a.",
+      "hypotheses": "The eight memberships ensure all displayed θ terms are defined. Midpoints of the endpoints and of their translates lie in I.",
+      "nonvacuity": "The interval ℝ and the equal-weight law on one and two admit every displacement. A bounded interval such as [0,3] also admits distinct endpoints for a = −1.",
+      "quantifiers": "For every interval and admissible law the target quantifies over all real a,x,y,z,v and checks the four parameters and each of their translates.",
+      "scope_and_credit": "Simić states Conjecture 2 on page 4. The endpoint conditions express the domains of the formulas there and agree with the proof of Corollary 2 on page 7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e8dcf4b013ec56d2a50f56a7fd911cb38825d17dba3b29b968992cc78c7afeba",
+  "repository": "lean4human/L4H-20261209-165453-9D9B-SimicIteratedMomentMinorInequalities",
+  "reviewer_operation": "site-review-ZlkSYwOaeYRVWxsC3Ep6BdCY089xewe2Hlspr5az57c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete fixed preprint and the frozen README against Target.lean. Section 1 supplies the law, moment hypotheses and the λ and ξ formulas. Theorem 3 supplies φ. Conjecture 1 on page 3 supplies all four midpoint differences and eight endpoint quantifiers. Corollary 2 and the text before Conjecture 2 supply σ and θ. The expression on page 4 supplies the second inequality, with its well-defined domain read from the displaced arguments and the proof of Corollary 2 on page 7. The two conjectures are the independent open questions in this version. Sections 3 and 4 give proofs and applications.",
+  "source_digest": "396c0f76c58bb2bd26a3fde639d51ce61b901eefefcc881272f560d45b522a59",
+  "target_id": "proposition"
+}
